@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Amish Thapa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%230f7a45%22/%3E%3Cpath%20d%3D%22M30.5%2012C26%208.500%2019.500%2010%2018.500%2015.500C13%2015.500%2010%2021%2012.500%2025.500C7.500%2028.500%207.500%2037%2013%2039.500C11.500%2045.500%2016.500%2050.500%2022%2049.500C23.500%2055%2028.500%2055.500%2030.500%2052.500Z%22%20fill%3D%22%23eafff2%22/%3E%3Cpath%20d%3D%22M18.500%2015.500C18.500%2020%2021.500%2022.500%2025%2022M12.500%2025.500C16%2025%2019.500%2027.500%2019.500%2031.500M13%2039.500C16.500%2040.500%2020%2039%2021.500%2036M22%2049.500C21.500%2045.500%2023.500%2043%2027%2043M30.500%2031C27.500%2031%2025.500%2029.500%2025%2027%22%20fill%3D%22none%22%20stroke%3D%22%230f7a45%22%20stroke-width%3D%222.200%22%20stroke-linecap%3D%22round%22/%3E%3Cg%20transform%3D%22matrix%28-1%200%200%201%2064%200%29%22%3E%3Cpath%20d%3D%22M30.5%2012C26%208.500%2019.500%2010%2018.500%2015.500C13%2015.500%2010%2021%2012.500%2025.500C7.500%2028.500%207.500%2037%2013%2039.500C11.500%2045.500%2016.500%2050.500%2022%2049.500C23.500%2055%2028.500%2055.500%2030.500%2052.500Z%22%20fill%3D%22%23eafff2%22/%3E%3Cpath%20d%3D%22M18.500%2015.500C18.500%2020%2021.500%2022.500%2025%2022M12.500%2025.500C16%2025%2019.500%2027.500%2019.500%2031.500M13%2039.500C16.500%2040.500%2020%2039%2021.500%2036M22%2049.500C21.500%2045.500%2023.500%2043%2027%2043M30.500%2031C27.500%2031%2025.500%2029.500%2025%2027%22%20fill%3D%22none%22%20stroke%3D%22%230f7a45%22%20stroke-width%3D%222.200%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3C/svg%3E">
+<style>body{margin:0}</style>
+<title>IQnexa</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+/* Layout: header, split hero (pitch + playable quiz), categories, how to play, coming soon */
+:root{--bg:#f1f8f3;--surface:#fff;--fg:#0d2b1c;--muted:#4c6b59;--line:#cfe3d6;--accent:#0f7a45;--on:#fff;--board:#0b3d26;--boardfg:#eafff2;--tile:#155238;--lime:#b6f23c;--bad:#a5303a;
+--display:'Bricolage Grotesque',system-ui,sans-serif;--body:'DM Sans',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#071a11;--surface:#0d2819;--fg:#e6f7ec;--muted:#9dbcaa;--line:#1f4430;--accent:#4ade80;--on:#052312;--board:#0f3824;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#071a11;--surface:#0d2819;--fg:#e6f7ec;--muted:#9dbcaa;--line:#1f4430;--accent:#4ade80;--on:#052312;--board:#0f3824;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--body)}
+.wrap{max-width:1040px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,.logo{font-family:var(--display);line-height:1.1;text-wrap:balance;margin:0}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-block:18px}
+.logo{display:flex;align-items:center;gap:10px;font-size:1.6rem;font-weight:800}.logo b{color:var(--accent)}
+nav{display:flex;gap:18px}nav a{color:var(--muted);text-decoration:none;font-weight:500}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding-block:36px 56px}
+.hero>*{min-width:0}
+h1{font-size:clamp(2.4rem,6vw,4rem);font-weight:800}
+p{margin:14px 0 0;color:var(--muted)}
+.btn{display:inline-block;margin-top:22px;background:var(--accent);color:var(--on);border:0;border-radius:10px;padding:12px 22px;font:700 1rem var(--body);cursor:pointer;text-decoration:none}
+.board{background:var(--board);color:var(--boardfg);border-radius:20px;padding:22px}
+.meta{display:flex;justify-content:space-between;font-weight:700;font-size:.85rem;color:var(--lime);font-variant-numeric:tabular-nums}
+.bar{height:6px;background:var(--tile);border-radius:6px;margin:10px 0 18px}.bar i{display:block;height:100%;background:var(--lime);border-radius:6px;transition:width .3s}
+.board h3{font-size:1.4rem;margin-bottom:16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;width:100%;background:var(--tile);color:var(--boardfg);border:2px solid transparent;border-radius:12px;padding:11px 14px;font:500 1rem var(--body);cursor:pointer}
+.opt span{font-family:var(--display);color:var(--lime)}
+.opt:enabled:hover{border-color:var(--lime)}
+.opt.ok{background:var(--lime);color:#0b2a14}.opt.ok span{color:#0b2a14}
+.opt.no{background:var(--bad);color:#fff}.opt.no span{color:#fff}
+.say{min-height:1.6em;margin-top:12px;color:var(--boardfg)}
+.board .btn{background:var(--lime);color:#0b2a14;margin-top:8px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+section{padding-block:40px;border-top:1px solid var(--line)}
+h2{font-size:2rem}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.grid div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.grid p{margin-top:6px}
+ol{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:0;margin:22px 0 0;list-style-position:inside}
+li{font:800 1.3rem var(--display);color:var(--accent)}li p{font:400 1rem/1.6 var(--body)}
+footer{padding-block:28px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+@media(max-width:760px){.hero,ol{grid-template-columns:1fr}.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.hero{align-items:start}section,#board{scroll-margin-top:16px}
+.lv{justify-content:space-between}.lv small{opacity:.8}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.board .ghost{background:none;color:var(--boardfg);border:1px solid var(--lime)}
+.board .btn:disabled{opacity:.4;cursor:default}
+.board .say{color:var(--boardfg)}.opt[disabled]{cursor:default}.opt.cut{visibility:hidden}
+.review{margin:16px 0 0;padding:0;list-style:none}.review li{font:400 .95rem var(--body);color:var(--boardfg);padding-block:8px;border-top:1px solid var(--tile)}.review b{color:var(--lime)}
+</style>
+<style>
+:root{--line:rgba(13,43,28,.10)}
+body{background:#f6f8f5}.wrap{max-width:900px}header{padding-block:14px;border-bottom:1px solid var(--line)}nav{display:none}.hero{grid-template-columns:.9fr 1.1fr;gap:36px;padding-block:32px 48px}.hero>div:first-child{align-self:start}.hero h1{font-size:clamp(2.5rem,5vw,4.25rem);letter-spacing:-.055em}.hero p{max-width:30rem}.hero .btn{display:none}.board{border-radius:14px;padding:20px}.opt{border-radius:8px}.grid div{border-radius:10px}section,footer{display:none}@media(max-width:760px){.wrap{max-width:560px}.hero{grid-template-columns:1fr;gap:26px;padding-block:24px}.hero>div:first-child{text-align:center}.hero p{margin-inline:auto}.logo{font-size:1.35rem}.board{padding:16px}}
+</style></head>
+<body>
+
+<div class="wrap">
+<header><div class="logo"><svg width="42" height="42" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#0f7a45"/><path d="M30.5 12C26 8.500 19.500 10 18.500 15.500C13 15.500 10 21 12.500 25.500C7.500 28.500 7.500 37 13 39.500C11.500 45.500 16.500 50.500 22 49.500C23.500 55 28.500 55.500 30.500 52.500Z" fill="#eafff2"/><path d="M18.500 15.500C18.500 20 21.500 22.500 25 22M12.500 25.500C16 25 19.500 27.500 19.500 31.500M13 39.500C16.500 40.500 20 39 21.500 36M22 49.500C21.500 45.500 23.500 43 27 43M30.500 31C27.500 31 25.500 29.500 25 27" fill="none" stroke="#0f7a45" stroke-width="2.200" stroke-linecap="round"/><g transform="matrix(-1 0 0 1 64 0)"><path d="M30.5 12C26 8.500 19.500 10 18.500 15.500C13 15.500 10 21 12.500 25.500C7.500 28.500 7.500 37 13 39.500C11.500 45.500 16.500 50.500 22 49.500C23.500 55 28.500 55.500 30.500 52.500Z" fill="#eafff2"/><path d="M18.500 15.500C18.500 20 21.500 22.500 25 22M12.500 25.500C16 25 19.500 27.500 19.500 31.500M13 39.500C16.500 40.500 20 39 21.500 36M22 49.500C21.500 45.500 23.500 43 27 43M30.500 31C27.500 31 25.500 29.500 25 27" fill="none" stroke="#0f7a45" stroke-width="2.200" stroke-linecap="round"/></g></svg><span><b>IQ</b>nexa</span></div><nav><a href="#board">Play</a><a href="#levels">Levels</a><a href="#how">How to play</a></nav></header>
+<main>
+<div class="hero">
+  <div>
+    <h1>Think fast. Answer smart.</h1>
+    <p>IQnexa is a quiz game you play right in your browser. 45 questions across three levels, from basic to high.</p>
+    <a class="btn" href="#board">Start playing</a>
+  </div>
+  <div class="board" id="board" aria-live="polite"></div>
+</div>
+<section id="levels"><h2>Three levels</h2><div class="grid">
+<div><h3>Basic</h3><p>15 easy questions to warm up. 20 seconds each.</p></div>
+<div><h3>Medium</h3><p>15 questions that make you think. 20 seconds each.</p></div>
+<div><h3>High</h3><p>15 tough questions for sharp minds. 30 seconds each.</p></div>
+</div></section>
+<section id="how"><h2>How to play</h2><ol>
+<li>Pick a level<p>Choose Basic, Medium or High.</p></li>
+<li>Beat the clock<p>Answer before time runs out. You get one 50:50 per round.</p></li>
+<li>Review<p>See your score and the right answers for the ones you missed.</p></li>
+</ol></section>
+</main>
+<footer>© 2026 IQnexa · Developed by <strong>Amish Thapa</strong></footer>
+</div>
+<script>
+const D=[[["What is the capital of Nepal?", "Kathmandu", "Pokhara", "Lalitpur", "Biratnagar"], ["Which planet is known as the Red Planet?", "Mars", "Venus", "Jupiter", "Saturn"], ["How many days are there in a leap year?", "366", "365", "364", "360"], ["What is 12 × 8?", "96", "88", "108", "86"], ["Which is the highest mountain above sea level?", "Mount Everest", "K2", "Kangchenjunga", "Lhotse"], ["How many continents are there in the seven-continent model?", "7", "5", "6", "8"], ["Which gas do plants absorb for photosynthesis?", "Carbon dioxide", "Oxygen", "Nitrogen", "Hydrogen"], ["What is the national bird of Nepal?", "Danphe", "Peacock", "Crow", "Eagle"], ["How many colours are usually named in a rainbow?", "7", "5", "6", "8"], ["Which is the largest ocean?", "Pacific", "Atlantic", "Indian", "Arctic"], ["At sea level, water boils at what temperature?", "100 °C", "90 °C", "80 °C", "120 °C"], ["How many sides does a hexagon have?", "6", "5", "7", "8"], ["Which organ pumps blood around the body?", "Heart", "Lungs", "Liver", "Kidney"], ["In which direction does the Sun rise?", "East", "West", "North", "South"], ["Which animal is the largest on Earth today?", "Blue whale", "African elephant", "Giraffe", "Whale shark"]], [["What is the chemical symbol for gold?", "Au", "Ag", "Gd", "Go"], ["Where was Gautama Buddha born?", "Lumbini", "Bodh Gaya", "Sarnath", "Kushinagar"], ["What is the square root of 144?", "12", "14", "11", "16"], ["Which is the smallest country in the world by area?", "Vatican City", "Monaco", "Nauru", "San Marino"], ["Who wrote the play Romeo and Juliet?", "William Shakespeare", "Charles Dickens", "Mark Twain", "Leo Tolstoy"], ["What is the capital of Australia?", "Canberra", "Sydney", "Melbourne", "Perth"], ["Which part of a cell is called its powerhouse?", "Mitochondria", "Nucleus", "Ribosome", "Golgi body"], ["What does CPU stand for?", "Central Processing Unit", "Computer Personal Unit", "Central Program Utility", "Control Power Unit"], ["In which year did the Second World War end?", "1945", "1939", "1944", "1950"], ["How many bones does a typical adult human have?", "206", "201", "256", "306"], ["Which is the largest planet in the Solar System?", "Jupiter", "Saturn", "Neptune", "Uranus"], ["What is 15% of 200?", "30", "15", "25", "35"], ["Who first reached the summit of Everest with Edmund Hillary in 1953?", "Tenzing Norgay", "Ang Rita", "Babu Chiri", "Apa Sherpa"], ["Which gas makes up most of Earth's atmosphere?", "Nitrogen", "Oxygen", "Carbon dioxide", "Argon"], ["What is the currency of Japan?", "Yen", "Won", "Yuan", "Ringgit"]], [["What is the approximate speed of light in a vacuum?", "300,000 km/s", "150,000 km/s", "30,000 km/s", "3,000,000 km/s"], ["Which element has the atomic number 26?", "Iron", "Copper", "Zinc", "Nickel"], ["What is the derivative of x²?", "2x", "x", "x³/3", "2"], ["Who proposed the three laws of planetary motion?", "Johannes Kepler", "Galileo Galilei", "Isaac Newton", "Nicolaus Copernicus"], ["What is the binary number 1010 in decimal?", "10", "8", "12", "14"], ["Which is the hardest natural mineral on the Mohs scale?", "Diamond", "Corundum", "Topaz", "Quartz"], ["In which year was the Sugauli Treaty ratified, ending the Anglo-Nepalese War?", "1816", "1806", "1846", "1923"], ["What is the SI unit of electrical resistance?", "Ohm", "Volt", "Ampere", "Watt"], ["Which blood group is called the universal red cell donor?", "O negative", "AB positive", "O positive", "A negative"], ["What is the sum of the interior angles of a pentagon?", "540°", "360°", "720°", "450°"], ["Which data structure follows Last In, First Out?", "Stack", "Queue", "Array", "Tree"], ["What is the next prime number after 31?", "37", "33", "35", "39"], ["Which scientist discovered penicillin?", "Alexander Fleming", "Louis Pasteur", "Marie Curie", "Edward Jenner"], ["What is the value of log₁₀ 1000?", "3", "2", "10", "100"], ["Which layer of the atmosphere contains most of the ozone layer?", "Stratosphere", "Troposphere", "Mesosphere", "Thermosphere"]]];
+const L=[['Basic',20],['Medium',20],['High',30]];
+const el=document.getElementById('board');
+let lv,set,i,s,missed,left,timer,half,opts,done;
+const mix=a=>{a=[...a];for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+const best=(k,v)=>{try{if(v!==undefined)localStorage.setItem('iqnexa'+k,v);return Number(localStorage.getItem('iqnexa'+k))||0}catch(e){return 0}};
+const $=q=>el.querySelector(q);
+function menu(){
+ clearInterval(timer);
+ el.innerHTML='<h3>Choose your level</h3><div class="opts">'+L.map((l,k)=>`<button class="opt lv">${l[0]}<small>${best(k)?'Best '+best(k)+'/15':'15 questions'}</small></button>`).join('')+'</div>';
+ el.querySelectorAll('.opt').forEach((b,k)=>b.onclick=()=>start(k));
+}
+function start(k){lv=k;set=mix(D[k]);i=0;s=0;missed=[];half=false;show()}
+function show(){
+ const q=set[i];opts=mix(q.slice(1));done=false;left=L[lv][1];
+ el.innerHTML=`<div class="meta"><span>${L[lv][0]} ${i+1}/15</span><span id="t">${left}s</span><span id="s">Score ${s}</span></div><div class="bar"><i></i></div><h3>${q[0]}</h3><div class="opts">${opts.map((t,k)=>`<button class="opt"><span>${'ABCD'[k]}</span>${t}</button>`).join('')}</div><p class="say"></p><div class="tools"><button class="btn ghost" id="half" ${half?'disabled':''}>50:50</button><button class="btn ghost" id="quit">Levels</button></div>`;
+ el.querySelectorAll('.opt').forEach((b,k)=>b.onclick=()=>pick(k));
+ $('#quit').onclick=menu;
+ $('#half').onclick=()=>{half=true;$('#half').disabled=true;const b=el.querySelectorAll('.opt');mix([0,1,2,3].filter(k=>opts[k]!==q[1])).slice(0,2).forEach(k=>{b[k].classList.add('cut');b[k].disabled=true})};
+ const end_=Date.now()+left*1000;
+ $('.bar i').style.width='100%';
+ clearInterval(timer);
+ timer=setInterval(()=>{const r=Math.max(0,end_-Date.now());$('#t').textContent=Math.ceil(r/1000)+'s';$('.bar i').style.width=r/(L[lv][1]*10)+'%';if(!r)pick(-1)},200);
+}
+function pick(k){
+ if(done)return;done=true;clearInterval(timer);
+ const q=set[i],b=el.querySelectorAll('.opt'),right=opts.indexOf(q[1]),ok=k===right;
+ b.forEach(x=>x.disabled=true);b[right].classList.add('ok');
+ if(ok)s++;else{missed.push(q);if(k>=0)b[k].classList.add('no')}
+ $('#s').textContent='Score '+s;$('#half').disabled=true;
+ $('.say').textContent=ok?'Correct!':(k<0?'Time up. ':'Not quite. ')+'The answer is '+q[1]+'.';
+ const n=document.createElement('button');n.className='btn';n.textContent=i<14?'Next question':'See result';
+ n.onclick=()=>{++i<15?show():end()};$('.tools').prepend(n);n.focus({preventScroll:true});
+}
+function end(){
+ if(s>best(lv))best(lv,s);
+ el.innerHTML=`<h3>You scored ${s} of 15</h3><p class="say">${s===15?'Perfect round!':s>=10?'Great job!':'Keep practising and try again.'}</p><div class="tools"><button class="btn" id="again">Play again</button><button class="btn ghost" id="menu">Levels</button></div><ul class="review">${missed.map(q=>`<li>${q[0]}<br><b>${q[1]}</b></li>`).join('')}</ul>`;
+ $('#again').onclick=()=>start(lv);$('#menu').onclick=menu;
+}
+document.addEventListener('keydown',e=>{const b=el.querySelectorAll('.opt')['1234'.indexOf(e.key)];if(e.key&&b&&!e.ctrlKey&&!e.metaKey)b.click()});
+menu();
+</script>
+</body>
+</html>
